@@ -59,7 +59,7 @@ TCAP: Tri-Component Attention Profiling for Unsupervised Backdoor Detection in M
 
 
 # 💻 Internships
-- *2025.09 - 2026.09*, [Multimodal Versatile Perception (MVP Lab)](https://rmcong.github.io/MVPLab.html), Undergraduate Research Intern, China.
+- *2025.09 - 2026.09*, [Multimodal Versatile Perception Group (MVP Lab)](https://rmcong.github.io/MVPLab.html), Undergraduate Research Intern, China.
 
 
 # ✉️ Contact
