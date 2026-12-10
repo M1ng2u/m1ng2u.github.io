@@ -103,6 +103,25 @@
   }
 }
 
+.author__avatar-button {
+  display: inline-block;
+  vertical-align: top;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  img {
+    transition: transform 250ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+  }
+}
+
 .author__content {
   display: table-cell;
   vertical-align: top;
