@@ -107,18 +107,28 @@ function createAvatarLaunch(avatar) {
 
 document.querySelectorAll('.author__avatar-button').forEach(function (button) {
   const avatar = button.querySelector('img');
+  const health = button.querySelector('.author__avatar-health');
+  const hearts = Array.from(health.children);
   const startLaunch = window.createGenshinLaunch ? createAvatarLaunch(avatar) : null;
+  const fullHealth = hearts.length * 2;
   let angle = 0;
-  let clicks = 0;
+  let remaining = fullHealth;
 
   button.addEventListener('click', function () {
     angle += 90;
     avatar.style.transform = 'rotate(' + angle + 'deg)';
-    clicks += 1;
+    remaining -= 1;
 
-    if (startLaunch && clicks === 8) {
-      clicks = 0;
-      startLaunch();
+    hearts.forEach(function (heart, index) {
+      const halves = Math.max(0, Math.min(2, remaining - index * 2));
+      heart.style.setProperty('--heart-fill', halves * 50 + '%');
+    });
+    health.classList.toggle('is-visible', remaining > 0);
+    health.classList.toggle('is-empty', remaining === 0);
+
+    if (remaining === 0) {
+      remaining = fullHealth;
+      startLaunch?.();
     }
   });
 });

@@ -7,6 +7,9 @@
   <div class="author__avatar">
     <button type="button" class="author__avatar-button" aria-label="Rotate avatar for {{ author.name | escape }}">
       <img src="{{ author.avatar }}" class="author__avatar" alt="{{ author.name }}">
+      <span class="author__avatar-health" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
     </button>
   </div>
 

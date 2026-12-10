@@ -104,8 +104,10 @@
 }
 
 .author__avatar-button {
+  position: relative;
   display: inline-block;
   vertical-align: top;
+  margin-top: 6px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -117,6 +119,61 @@
 
   @media (prefers-reduced-motion: reduce) {
     img {
+      transition: none;
+    }
+  }
+}
+
+.author__avatar-health {
+  --heart-shape: polygon(
+    0 20%, 10% 20%, 10% 10%, 40% 10%, 40% 20%, 60% 20%, 60% 10%,
+    90% 10%, 90% 20%, 100% 20%, 100% 50%, 90% 50%, 90% 60%, 80% 60%,
+    80% 70%, 70% 70%, 70% 80%, 60% 80%, 60% 90%, 40% 90%, 40% 80%,
+    30% 80%, 30% 70%, 20% 70%, 20% 60%, 10% 60%, 10% 50%, 0 50%
+  );
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 200ms ease, transform 200ms ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  &.is-empty {
+    transition-delay: 70ms;
+  }
+
+  > span {
+    position: relative;
+    display: block;
+    width: 15px;
+    height: 15px;
+    background: #2a2027;
+    clip-path: var(--heart-shape);
+
+    &::before {
+      position: absolute;
+      inset: 2px;
+      background:
+        linear-gradient(#ff7481 0 28%, #ee354c 28% 76%, #b9243b 76%)
+        left / var(--heart-fill, 100%) 100% no-repeat,
+        #72646c;
+      clip-path: var(--heart-shape);
+      content: "";
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &.is-visible {
+      transform: translateX(-50%);
       transition: none;
     }
   }
