@@ -76,5 +76,5 @@ Hao Fang, **Mingzu Liu**, Xiankai Lu, Xiaochun Cao, Runmin Cong<br>
 # ✉️ Contact
 {: #contact}
 
-- Email: mingzu2004@gmail.com
-- Email: mingzuliu@mail.sdu.edu.cn
+- Email: [mingzu2004@gmail.com](mailto:mingzu2004@gmail.com)
+- Email: [mingzuliu@mail.sdu.edu.cn](mailto:mingzuliu@mail.sdu.edu.cn)
