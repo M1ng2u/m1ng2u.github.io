@@ -58,15 +58,15 @@ Hao Fang, **Mingzu Liu**, Xiankai Lu, Xiaochun Cao, Runmin Cong<br>
 
 # 📖 Education & Experience
 
-
 <div class="education-entry">
   <img class="education-logo" src="{{ '/images/astribot.png' | relative_url }}" alt="AstriBot logo" width="66" height="66">
   <div markdown="span">
 *2026.11 – Present*<br />
-[**AstriBot - AI Lab**](https://www.astribot.com/)<br />
-LLM Algorithm Intern (VLA), Shenzhen, China
+[**Astribot - AI Lab**](https://www.astribot.com/)<br />
+VLA Research Intern, Shenzhen, China
   </div>
 </div>
+
 <div class="education-entry">
   <div class="education-logo education-logo--mvp">
     <img src="{{ '/images/mvp-lab.png' | relative_url }}" alt="MVP Lab logo" width="66" height="50">
@@ -77,6 +77,7 @@ LLM Algorithm Intern (VLA), Shenzhen, China
 Undergraduate Research Intern, Jinan, China
   </div>
 </div>
+
 
 <div class="education-entry">
   <img class="education-logo" src="{{ '/images/shandong-university.png' | relative_url }}" alt="Shandong University emblem" width="66" height="66">
