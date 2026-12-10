@@ -68,7 +68,9 @@ LLM Algorithm Intern (VLA), Shenzhen, China
   </div>
 </div>
 <div class="education-entry">
-  <img class="education-logo education-logo--mvp" src="{{ '/images/mvp-lab.png' | relative_url }}" alt="MVP Lab logo" width="66" height="50">
+  <div class="education-logo education-logo--mvp">
+    <img src="{{ '/images/mvp-lab.png' | relative_url }}" alt="MVP Lab logo" width="66" height="50">
+  </div>
   <div markdown="span">
 *2025.09 – 2026.09*<br />
 [**Multimodal Versatile Perception Group (MVP Lab)**](https://rmcong.github.io/MVPLab.html)<br />

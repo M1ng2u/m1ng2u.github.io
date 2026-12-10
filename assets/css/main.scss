@@ -102,6 +102,13 @@
 }
 
 .education-logo--mvp {
+    display: grid;
+    align-items: center;
+    width: 66px;
+    aspect-ratio: 1;
+}
+
+.education-logo--mvp img {
     object-fit: cover;
     object-position: left center;
 }
