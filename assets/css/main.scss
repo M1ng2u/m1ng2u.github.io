@@ -93,8 +93,17 @@
     gap: 1.25rem;
 }
 
+.education-entry + .education-entry {
+    margin-top: 1rem;
+}
+
 .education-logo {
     flex: none;
+}
+
+.education-logo--mvp {
+    object-fit: cover;
+    object-position: left center;
 }
 
 $scroll_offset : 2em;
