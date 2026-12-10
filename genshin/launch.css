@@ -1,0 +1,84 @@
+.genshin-splash {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+}
+
+.genshin-splash[hidden] {
+  display: none;
+}
+
+.genshin-splash h1 {
+  margin: 0;
+  animation: genshin-reveal 600ms ease-out both;
+}
+
+.genshin-wordmark {
+  display: block;
+  width: clamp(9rem, 25vw, 23rem);
+  height: auto;
+}
+
+.genshin-notice {
+  position: absolute;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  inset-inline: 0;
+  width: min(calc(100% - 1rem), 58rem);
+  height: auto;
+  margin-inline: auto;
+  animation: genshin-reveal 600ms ease-out 180ms both;
+}
+
+.genshin-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background: transparent;
+}
+
+.genshin-overlay::backdrop {
+  background: transparent;
+}
+
+.genshin-overlay .genshin-splash {
+  background: #fff;
+}
+
+.genshin-overlay-avatar {
+  position: absolute;
+  inset: 0 auto auto 0;
+  max-width: none;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: none;
+}
+
+.genshin-overlay-whiteout {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+
+@keyframes genshin-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genshin-splash h1,
+  .genshin-notice {
+    animation: none;
+  }
+}

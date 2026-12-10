@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="./wordmark.png" as="image">
+  <link rel="preload" href="./notice.png" as="image">
+  <link rel="stylesheet" href="./launch.css">
+  <title>原神，启动！</title>
+  <style>
+    :root {
+      color: #171717;
+      background: #fff;
+      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      place-items: center;
+    }
+
+    main {
+      width: 100%;
+      text-align: center;
+    }
+
+    button {
+      padding: 0.7em 1.25em;
+      border: 1px solid #aaa;
+      border-radius: 2rem;
+      color: inherit;
+      background: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <button id="play" type="button" hidden>开始播放</button>
+  </main>
+  <script src="./launch.js"></script>
+  <script>
+    const launch = createGenshinLaunch(document.querySelector('main'));
+    const playButton = document.querySelector('#play');
+
+    function showAudioFallback() {
+      playButton.hidden = true;
+      launch.splash.hidden = false;
+    }
+
+    async function playMusic() {
+      playButton.disabled = true;
+      try {
+        await launch.play();
+      } catch (error) {
+        if (error.name === 'NotAllowedError') {
+          playButton.disabled = false;
+          playButton.hidden = false;
+        } else {
+          showAudioFallback();
+        }
+      }
+    }
+
+    launch.music.addEventListener('playing', () => { playButton.hidden = true; });
+    launch.music.addEventListener('error', showAudioFallback);
+    playButton.addEventListener('click', playMusic);
+    playMusic();
+  </script>
+</body>
+</html>

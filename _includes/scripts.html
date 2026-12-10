@@ -1,4 +1,8 @@
 <script src="assets/js/main.min.js"></script>
+{% if page.permalink == '/' %}
+<link rel="stylesheet" href="{{ '/genshin/launch.css' | relative_url }}">
+<script src="{{ '/genshin/launch.js' | relative_url }}" defer></script>
+{% endif %}
 <script src="{{ '/assets/js/avatar.js' | relative_url }}" defer></script>
 
 {% include analytics.html %}
