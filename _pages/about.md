@@ -24,7 +24,7 @@ Outside research, I am also a CTF player with [SU-Team](https://su-team.cn/page/
 # 🔥 News
 {: #news}
 
-- *2026.05*: Our paper about MLLM backdoor defense was accepted to **ICML 2026**.
+- 2026.05: Our paper about MLLM backdoor defense was accepted to **ICML 2026**.
 
 
 # 📝 Publications 
@@ -59,7 +59,7 @@ Hao Fang, **Mingzu Liu**, Xiankai Lu, Xiaochun Cao, Runmin Cong<br>
 <div class="education-entry">
   <img class="education-logo" src="{{ '/images/shandong-university.png' | relative_url }}" alt="Shandong University emblem" width="64" height="65">
   <div>
-    <div>*2023.09 – 2027.06 (Expected)*</div>
+      <div>2023.09 – 2027.06 (Expected)</div>
     <div><strong>B.Eng., Shandong University</strong></div>
     <div>Supervisor: <a href="https://rmcong.github.io/">Runmin Cong</a></div>
   </div>
@@ -68,9 +68,10 @@ Hao Fang, **Mingzu Liu**, Xiankai Lu, Xiaochun Cao, Runmin Cong<br>
 
 
 
+
 # 💻 Internships
-- *2025.09 - 2026.09*, [Multimodal Versatile Perception Group (MVP Lab)](https://rmcong.github.io/MVPLab.html), Undergraduate Research Intern, Jinan, China.
-- *2026.11 - Present*, [AstriBot - AI Lab](https://www.astribot.com/), LLM Algorithm Intern (VLA), Shenzhen, China.
+- 2025.09 - 2026.09, [Multimodal Versatile Perception Group (MVP Lab)](https://rmcong.github.io/MVPLab.html), Undergraduate Research Intern, Jinan, China.
+- 2026.11 - Present, [AstriBot - AI Lab](https://www.astribot.com/), LLM Algorithm Intern (VLA), Shenzhen, China.
 
 
 # ✉️ Contact
