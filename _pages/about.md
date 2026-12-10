@@ -36,8 +36,9 @@ Outside research, I am also a CTF player with [SU-Team](https://su-team.cn/page/
 <div class='paper-box-text' markdown="1">
 [**TCAP: Tri-Component Attention Profiling for Unsupervised Backdoor Detection in MLLM Fine-Tuning**](https://proceedings.mlr.press/v306/liu26ag.html)<br>
 **Mingzu Liu\***, Hao Fang\*, Runmin Cong<br>
-*International Conference on Machine Learning **(ICML)**, 2026.*
+*International Conference on Machine Learning **(ICML)**, 2026.*<br>
 [**PDF**](https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26ag/liu26ag.pdf) · [**Code**](https://github.com/m1ng2u/TCAP)
+
 
 </div></div>
 
@@ -45,8 +46,9 @@ Outside research, I am also a CTF player with [SU-Team](https://su-team.cn/page/
 <div class='paper-box-text' markdown="1">
 [**Tri-Component Attention Profiling for Training-Time Backdoor Defense in Multimodal Large Language Models**](https://arxiv.org/pdf/2612.13048)<br>
 Hao Fang, **Mingzu Liu**, Xiankai Lu, Xiaochun Cao, Runmin Cong<br>
-*Arxiv, 2026.*
+*Arxiv, 2026.*<br>
 [**PDF**](https://arxiv.org/pdf/2612.13048) · [**Code**](https://github.com/fanghaook/TCAP-plusplus)
+
 
 </div></div>
 
@@ -57,11 +59,12 @@ Hao Fang, **Mingzu Liu**, Xiankai Lu, Xiaochun Cao, Runmin Cong<br>
 <div class="education-entry">
   <img class="education-logo" src="{{ '/images/shandong-university.png' | relative_url }}" alt="Shandong University emblem" width="64" height="65">
   <div>
-    <div>2023.09 – 2027.06 (Expected)</div>
+    <div>*2023.09 – 2027.06 (Expected)*</div>
     <div><strong>B.Eng., Shandong University</strong></div>
     <div>Supervisor: <a href="https://rmcong.github.io/">Runmin Cong</a></div>
   </div>
 </div>
+
 
 
 
