@@ -38,11 +38,11 @@ Outside research, I am also a CTF player with [SU-Team](https://su-team.cn/page/
 
 \* indicates co-first author.
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Arxiv</div><img src='images/arxiv/TCAPpp.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv</div><img src='images/arxiv/TCAPpp.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 [**Tri-Component Attention Profiling for Training-Time Backdoor Defense in Multimodal Large Language Models**](https://arxiv.org/abs/2612.13048)<br>
 Hao Fang, **Mingzu Liu**, Xiankai Lu, Xiaochun Cao, Runmin Cong<br>
-*Arxiv, 2026.*<br>
+*arXiv, 2026.*<br>
 [**PDF**](https://arxiv.org/pdf/2612.13048) · [**Code**](https://github.com/fanghaook/TCAP-plusplus)
 </div></div>
 
