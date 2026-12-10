@@ -9,7 +9,6 @@
 title                    : "Mingzu Liu"
 description              : "Undergraduate Student,<br>Shandong University"
 repository               : "M1ng2u/m1ng2u.github.io"
-google_scholar_stats_use_cdn : true
 
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
@@ -28,7 +27,7 @@ author:
   employer         :
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=OQGQPJsAAAAJ"
-  email            : "mingzuliu@mail.sdu.edu.cn"
+  email            : "mingzu2004@gmail.com"
   researchgate     : 
   uri              :
   bitbucket        :
@@ -66,7 +65,6 @@ include:
   - files
 exclude:
   - docs
-  - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

@@ -87,6 +87,16 @@
 
 }
 
+.education-entry {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.education-logo {
+    flex: none;
+}
+
 $scroll_offset : 2em;
 h1:before, .anchor:before { 
     content: ''; 
