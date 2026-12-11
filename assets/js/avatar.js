@@ -12,20 +12,78 @@ function createAvatarLaunch(avatar) {
   document.body.append(overlay);
 
   const launch = window.createGenshinLaunch(overlay);
+  const notice = launch.splash.querySelector('.genshin-notice');
+  const phraseWidth = 304;
+  const phrase = document.createElement('img');
+  phrase.className = 'genshin-end-phrase';
+  phrase.src = new URL('notice-phrase.png', notice.src).href;
+  phrase.alt = '谨防受骗上当';
+  phrase.width = phraseWidth;
+  phrase.height = 56;
+  phrase.hidden = true;
+  launch.splash.append(phrase);
+
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const phraseBounds = { x: 905, y: 8, width: 271, height: 50 };
+  const liftDuration = 2000;
+  const holdDuration = 2000;
   let frame;
   let closing = false;
   let avatarVisibility;
+  let lift;
+  let returnTimer;
+
+  function liftNoticePhrase() {
+    if (!overlay.open || closing || launch.splash.hidden || lift) return lift;
+
+    // Start the sharper crop at the position of the same glyphs in the footer.
+    const splashBounds = launch.splash.getBoundingClientRect();
+    const noticeBounds = notice.getBoundingClientRect();
+    const sourceWidth = notice.naturalWidth || Number(notice.getAttribute('width'));
+    const sourceHeight = notice.naturalHeight || Number(notice.getAttribute('height'));
+    const noticeScale = noticeBounds.width / sourceWidth;
+    const x = noticeBounds.left - splashBounds.left + (phraseBounds.x + phraseBounds.width / 2) * noticeScale;
+    const y = noticeBounds.top - splashBounds.top + (phraseBounds.y + phraseBounds.height / 2) * noticeScale;
+    const finalWidth = Math.min(splashBounds.width * 0.76, 320);
+    const startScale = phraseBounds.width * noticeScale / phraseWidth;
+    const finalScale = finalWidth / phraseWidth;
+    const left = phraseBounds.x / sourceWidth * 100 + '%';
+    const right = (phraseBounds.x + phraseBounds.width) / sourceWidth * 100 + '%';
+    const top = phraseBounds.y / sourceHeight * 100 + '%';
+    const bottom = (phraseBounds.y + phraseBounds.height) / sourceHeight * 100 + '%';
+    const duration = Math.max(0, (launch.music.duration - launch.music.currentTime) * 1000);
+
+    notice.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      ${left} ${top}, ${left} ${bottom}, ${right} ${bottom}, ${right} ${top}, ${left} ${top})`;
+    phrase.hidden = false;
+    launch.splash.style.setProperty('--genshin-lift-duration', duration + 'ms');
+    launch.splash.classList.add('is-ending');
+    lift = phrase.animate([
+      { left: x + 'px', top: y + 'px', transform: `translate(-50%, -50%) scale(${startScale})` },
+      { left: '50%', top: '50%', transform: `translate(-50%, -50%) scale(${finalScale})` }
+    ], {
+      duration: reducedMotion.matches ? 0 : duration,
+      easing: 'linear',
+      fill: 'forwards'
+    });
+    return lift;
+  }
 
   function finish() {
     if (!overlay.open || closing) return;
     closing = true;
     launch.music.pause();
     cancelAnimationFrame(frame);
+    clearTimeout(returnTimer);
     avatar.style.visibility = avatarVisibility;
 
     function close() {
       overlay.close();
+      lift?.cancel();
+      lift = null;
+      phrase.hidden = true;
+      notice.style.removeProperty('clip-path');
+      launch.splash.classList.remove('is-ending');
       closing = false;
     }
 
@@ -45,7 +103,16 @@ function createAvatarLaunch(avatar) {
     }, close);
   }
 
-  launch.music.addEventListener('ended', finish);
+  launch.music.addEventListener('timeupdate', function () {
+    const remaining = launch.music.duration - launch.music.currentTime;
+    if (remaining <= liftDuration / 1000) liftNoticePhrase();
+  });
+  launch.music.addEventListener('ended', async function () {
+    if (!overlay.open || closing) return;
+    const ending = liftNoticePhrase();
+    if (ending) await ending.finished.catch(() => {});
+    if (overlay.open && !closing && ending === lift) returnTimer = setTimeout(finish, holdDuration);
+  });
   launch.music.addEventListener('error', finish);
   overlay.addEventListener('cancel', function (event) {
     event.preventDefault();

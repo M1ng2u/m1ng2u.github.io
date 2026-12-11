@@ -32,6 +32,24 @@
   animation: genshin-reveal 600ms ease-out 180ms both;
 }
 
+.genshin-end-phrase {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  filter: url("./notice-edges.svg#sharpen");
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.genshin-splash.is-ending h1 {
+  animation: genshin-hide calc(var(--genshin-lift-duration) * .19)
+    ease calc(var(--genshin-lift-duration) * .80) both;
+}
+
+.genshin-splash.is-ending .genshin-notice {
+  animation: genshin-hide 360ms ease 90ms both;
+}
+
 .genshin-overlay {
   position: fixed;
   inset: 0;
@@ -76,9 +94,20 @@
   to { opacity: 1; }
 }
 
+@keyframes genshin-hide {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .genshin-splash h1,
   .genshin-notice {
     animation: none;
+  }
+
+  .genshin-splash.is-ending h1,
+  .genshin-splash.is-ending .genshin-notice {
+    animation: none;
+    opacity: 0;
   }
 }
