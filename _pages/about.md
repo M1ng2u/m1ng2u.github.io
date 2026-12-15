@@ -19,7 +19,7 @@ Outside research, I am also a CTF player with [SU-Team](https://su-team.cn/page/
 
 # ✨ Research Interests
 - Trustworthy and Robust AI
-- Multimodal Large Language Model Security
+- Multimodal Large Language Model Safety
 - Vision-Language-Action Models and Memory-Augmented Embodied Intelligence
 
 
@@ -28,7 +28,7 @@ Outside research, I am also a CTF player with [SU-Team](https://su-team.cn/page/
 # 🔥 News
 {: #news}
 
-- *2026.05*: Our paper about MLLM backdoor defense was accepted to **ICML 2026**.
+- *2026.05*: Our paper on MLLM backdoor defense was accepted to **ICML 2026**.
 
 
 
